@@ -1,11 +1,9 @@
 const express = require('express');
 const dotenv = require('dotenv');
-const path = require('path');
-
-// Load env vars first
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
-
 const cors = require('cors');
+
+dotenv.config();
+
 const connectDB = require('./config/db');
 
 // Routes
@@ -17,10 +15,17 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://document-intelligence-and-knowledge.vercel.app"
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/chat', chatRoutes);
